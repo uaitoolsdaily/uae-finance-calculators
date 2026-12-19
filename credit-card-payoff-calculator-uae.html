@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Credit Card Payoff Calculator: How Long to Clear Your Balance</title>
+<meta name="description" content="Free UAE credit card payoff calculator. Enter balance, monthly interest and payment to see months to clear and total interest.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-finance-calculators/credit-card-payoff-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-finance-calculators/credit-card-payoff-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-finance-calculators/ar-credit-card-payoff-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long to pay off a credit card in the UAE?","acceptedAnswer":{"@type":"Answer","text":"It depends on balance, monthly interest and your payment. Enter all three in the calculator."}},{"@type":"Question","name":"Is paying the minimum a good idea?","acceptedAnswer":{"@type":"Answer","text":"It keeps you in debt for much longer and raises the total interest paid."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Loan and Card Calculators</a><a class="lang" href="ar-credit-card-payoff-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Credit Card Payoff Calculator</h1>
+<p class="lead">See how long your card balance takes to clear and what it costs.</p>
+<form id="f" class="card" novalidate>
+  <label for="bal">Card balance (AED)</label>
+  <input id="bal" name="bal" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20000">
+  <label for="rate">Interest per month (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="3" value="3">
+  <label for="pay">Monthly payment (AED)</label>
+  <input id="pay" name="pay" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1500">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Banks set their own rates, fees and rules. Enter the figures from your offer or Key Facts Statement. The early settlement and debt burden rules shown are commonly cited Central Bank limits and can change, so confirm with your bank. Not financial advice.</div>
+<h2>Why paying only the minimum is costly</h2><p>On a card, interest is added every month to the unpaid balance. If your payment is only a little more than that interest, the balance falls very slowly. Enter the monthly rate from your card statement (many cards quote about 2% to 4% a month) and try a larger payment to see the saving.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How long to pay off a credit card in the UAE?</summary><p>It depends on balance, monthly interest and your payment. Enter all three in the calculator.</p></details>
+<details><summary>Is paying the minimum a good idea?</summary><p>It keeps you in debt for much longer and raises the total interest paid.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Personal loan EMI</a></li><li><a href="credit-card-payoff-calculator-uae.html">Credit card payoff</a></li><li><a href="early-settlement-fee-calculator-uae.html">Early settlement fee</a></li><li><a href="debt-burden-ratio-calculator-uae.html">Debt burden ratio</a></li><li><a href="examples.html">EMI examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Loan and Card Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.bal.value),r=parseFloat(f.rate.value),p=parseFloat(f.pay.value);
+if(!(b>0)||isNaN(r)||r<0||!(p>0))return fail("Please enter balance, monthly rate and payment.");
+var i=r/100;if(p<=b*i)return fail("Your payment does not cover the monthly interest, so the balance never clears. Raise the payment.");
+var n=0,tot=0,bal=b;while(bal>0.005&&n<1200){var int=bal*i;var pay=Math.min(p,bal+int);bal=bal+int-pay;tot+=pay;n++;}
+show('<div>Time to pay off</div><div class="big">'+n+' months</div><table><tr><td>Total paid</td><td>'+money(tot)+'</td></tr><tr><td>Total interest</td><td>'+money(tot-b)+'</td></tr><tr><td>Years</td><td>'+(n/12).toFixed(1)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
