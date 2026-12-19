@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Debt Burden Ratio Calculator: Can You Get Another Loan?</title>
+<meta name="description" content="Free UAE debt burden ratio calculator. Add your loans, card payments and a new installment to see the share of income and the room left under 50%.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-finance-calculators/debt-burden-ratio-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-finance-calculators/debt-burden-ratio-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-finance-calculators/ar-debt-burden-ratio-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the debt burden ratio in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Your total monthly debt payments divided by your gross monthly income. A commonly cited limit is 50%."}},{"@type":"Question","name":"Do credit cards count?","acceptedAnswer":{"@type":"Answer","text":"Yes, banks typically include card minimum payments."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Loan and Card Calculators</a><a class="lang" href="ar-debt-burden-ratio-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Debt Burden Ratio Calculator</h1>
+<p class="lead">Check your monthly debt against your income.</p>
+<form id="f" class="card" novalidate>
+  <label for="sal">Gross monthly income (AED)</label>
+  <input id="sal" name="sal" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 15000">
+  <label for="ex">Existing loan installments (AED)</label>
+  <input id="ex" name="ex" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="cards">Card minimum payments (AED)</label>
+  <input id="cards" name="cards" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="nw">Planned new installment (AED)</label>
+  <input id="nw" name="nw" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> Banks set their own rates, fees and rules. Enter the figures from your offer or Key Facts Statement. The early settlement and debt burden rules shown are commonly cited Central Bank limits and can change, so confirm with your bank. Not financial advice.</div>
+<h2>What the debt burden ratio means</h2><p>Banks add up your monthly loan and card payments and compare them with your income. A commonly cited UAE guideline is that total payments should not exceed <strong>50% of income</strong>. Banks can set tighter limits.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the debt burden ratio in the UAE?</summary><p>Your total monthly debt payments divided by your gross monthly income. A commonly cited limit is 50%.</p></details>
+<details><summary>Do credit cards count?</summary><p>Yes, banks typically include card minimum payments.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Personal loan EMI</a></li><li><a href="credit-card-payoff-calculator-uae.html">Credit card payoff</a></li><li><a href="early-settlement-fee-calculator-uae.html">Early settlement fee</a></li><li><a href="debt-burden-ratio-calculator-uae.html">Debt burden ratio</a></li><li><a href="examples.html">EMI examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Loan and Card Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var s=parseFloat(f.sal.value),e=parseFloat(f.ex.value)||0,c=parseFloat(f.cards.value)||0,n=parseFloat(f.nw.value)||0;
+if(!(s>0))return fail("Please enter your monthly income.");
+var tot=e+c+n,r=tot/s*100,max=s*0.5,room=Math.max(max-e-c,0);
+show('<div>Debt burden ratio</div><div class="big">'+r.toFixed(1)+'%</div><table><tr><td>Total monthly debt</td><td>'+money(tot)+'</td></tr><tr><td>Limit at 50% of income</td><td>'+money(max)+'</td></tr><tr><td>Room for a new installment</td><td>'+money(room)+'</td></tr></table><p>'+(r<=50?"Within the commonly cited 50% limit.":"Above the commonly cited 50% limit, so a bank may decline.")+'</p>');
+});
+})();
+</script>
+</body>
+</html>
